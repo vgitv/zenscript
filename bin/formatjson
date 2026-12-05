@@ -1,4 +1,5 @@
 #!/bin/bash
+#:zenscript
 set -euo pipefail
 
 input_file="$1"

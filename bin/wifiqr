@@ -1,4 +1,5 @@
 #!/bin/bash
+#:zenscript
 set -euo pipefail
 
 output="${1:-wifi.png}"

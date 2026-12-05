@@ -1,4 +1,5 @@
 #!/bin/bash
+#:zenscript
 set -euo pipefail
 
 # File preview using batcat

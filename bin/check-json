@@ -1,4 +1,5 @@
 #!/bin/bash
+#:zenscript
 set -euo pipefail
 
 # Check json syntax in all json files

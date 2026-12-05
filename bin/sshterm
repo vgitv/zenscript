@@ -1,4 +1,5 @@
 #!/bin/bash
+#:zenscript
 set -euo pipefail
 
 # permet de proposer via dmenu une connexion aux hôtes référencés dans

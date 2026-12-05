@@ -1,4 +1,5 @@
 #!/bin/bash
+#:zenscript
 set -euo pipefail
 
 # Take a quizz based on a CSV file. First field is the question, second field

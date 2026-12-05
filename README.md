@@ -13,8 +13,8 @@
 # install
 make
 
-# uninstall
-make uninstall
+# clean
+make clean
 
 # shellcheck on all files
 make check

@@ -1,4 +1,5 @@
 #!/bin/bash
+#:zenscript
 
 # Permet d'initialiser la configuration depuis le repo bareconfig, backup des
 # fichiers présents initialement avant checkout

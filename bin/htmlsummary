@@ -1,4 +1,5 @@
 #!/usr/bin/python3
+#:zenscript
 import subprocess
 import shutil
 import argparse

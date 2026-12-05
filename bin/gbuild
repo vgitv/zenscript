@@ -1,4 +1,5 @@
 #!/bin/bash
+#:zenscript
 set -euo pipefail
 
 [[ $# -eq 0 ]] && echo 'Montage vidéo : superposition d''un fichier vidéo et audio.

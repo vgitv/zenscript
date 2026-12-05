@@ -1,4 +1,5 @@
 #!/bin/bash
+#:zenscript
 set -euo pipefail
 
 # Permet de challenger une clef sur un fichier de données, ie. de déterminer si pour une clef

@@ -55,7 +55,9 @@ print:
 
 # binaires (implicit rule)
 ~/.local/bin/%: bin/%
-	cp $^ ~/.local/bin/ && chmod 750 $@
+	grep -qE '^#:zenscript$$' $^
+	cp $^ ~/.local/bin/
+	chmod 750 $@
 
 # lib (implicit rule)
 ~/.local/lib/%: lib/%
@@ -75,8 +77,8 @@ print:
 	mkdir $@
 
 # remove all file targets but not directories
-uninstall:
-	rm -f $(targetbin)
+clean:
+	grep --files-with-matches -E '^#:zenscript$$' ~/.local/bin/* | xargs -I {} rm -vf "{}"
 	rm -f $(targetlib)
 	rm -f $(targetsrc)
 

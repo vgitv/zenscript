@@ -1,4 +1,5 @@
 #!/bin/bash
+#:zenscript
 set -euo pipefail
 
 # Affiche le header d'un fichier CSV ligne à ligne.

@@ -1,4 +1,5 @@
 #!/usr/bin/python3
+#:zenscript
 import datetime as dt
 import sys
 
