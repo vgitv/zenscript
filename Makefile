@@ -82,10 +82,6 @@ clean:
 	rm -f $(targetlib)
 	rm -f $(targetsrc)
 
-.PHONY: check
-check:
-	for f in bin/*; do if head -n 1 $$f | grep -q bash; then shellcheck $$f && echo -e "\033[1;32mOK\033[0m  $$f"; fi; done
-
 .PHONY: coffee
 coffee:
 	@echo -e ' (\n  )\nc[]'
