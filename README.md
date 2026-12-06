@@ -1,13 +1,4 @@
-# Miscellaneous scripts
-
-## Structure
-
-* `bin/` : executables
-* `lib/` : libraries
-* `src/` : sources
-
-
-## Installation
+# Personal bash scripts
 
 ```bash
 # install
