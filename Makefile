@@ -12,15 +12,7 @@ targetbin := $(subst bin/,~/.local/bin/,$(sourcebin))
 sourcelib := $(wildcard lib/*)
 targetlib := $(subst lib/,~/.local/lib/,$(sourcelib))
 
-# src
-sourcecss := $(wildcard src/css_styles/*)
-targetcss := $(subst src/,~/.local/src/,$(sourcecss))
-
-targeteadmin := ~/.local/src/eadmin/main.tex
-
-targetsrc := $(targetcss) $(targeteadmin)
-
-install: $(local) $(targetbin) $(targetlib) $(targetsrc)
+install: $(local) $(targetbin) $(targetlib)
 
 .PHONY: print
 print:
@@ -34,8 +26,6 @@ print:
 	@echo $(sourcecss)
 	@echo -e '\ntarget css:'
 	@echo $(targetcss)
-	@echo -e '\ntarget src:'
-	@echo $(targetsrc)
 
 # local arborescence
 ~/.local/bin:
@@ -63,24 +53,10 @@ print:
 ~/.local/lib/%: lib/%
 	cp $^ ~/.local/lib/ && chmod 640 $@
 
-# css styles (implicit rule)
-~/.local/src/css_styles/%: ~/.local/src/css_styles src/css_styles/%
-	cp $(word 2,$^) ~/.local/src/css_styles/ && chmod 640 $@
-
-~/.local/src/css_styles:
-	mkdir $@
-
-~/.local/src/eadmin/%: ~/.local/src/eadmin src/eadmin/%
-	cp $(word 2,$^) ~/.local/src/eadmin/ && chmod 640 $@
-
-~/.local/src/eadmin:
-	mkdir $@
-
 # remove all file targets but not directories
 clean:
 	grep --files-with-matches -E '^#:zenscript$$' ~/.local/bin/* | xargs -I {} rm -vf "{}"
 	rm -f $(targetlib)
-	rm -f $(targetsrc)
 
 .PHONY: coffee
 coffee:
