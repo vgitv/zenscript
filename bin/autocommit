@@ -1,14 +1,12 @@
-#!/bin/zsh
+#!/bin/bash
 #:zenscript
-emulate -L zsh
-setopt no_unset pipe_fail err_exit err_return warn_create_global
 
 # Autocommit and push to repository, when commit description is not important.
 # Usage:
 # autocommit
 
 
-typeset repo_path="$(git rev-parse --show-toplevel)"
+repo_path="$(git rev-parse --show-toplevel)"
 
 if [[ ! -f "${repo_path}/.allow-autocommit" ]]; then
     print 'Autocommit not allowed on this repository.'
