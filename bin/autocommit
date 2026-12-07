@@ -9,8 +9,8 @@
 repo_path="$(git rev-parse --show-toplevel)"
 
 if [[ ! -f "${repo_path}/.allow-autocommit" ]]; then
-    print 'Autocommit not allowed on this repository.'
-    print 'Create an empty file .allow-autocommit at the root of the repository if you want to allow it.'
+    echo 'Autocommit not allowed on this repository.'
+    echo 'Create an empty file .allow-autocommit at the root of the repository if you want to allow it.'
     exit 1
 fi
 
@@ -19,7 +19,7 @@ git add "$repo_path"
 if git status --porcelain | grep -qE '.'; then
     git commit -m "Autocommit"
     git push
-    print 'Commit pushed'
+    echo 'Commit pushed'
 else
-    print 'Nothing to do'
+    echo 'Nothing to do'
 fi
