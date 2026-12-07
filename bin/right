@@ -1,5 +1,7 @@
 #!/bin/bash
 #:zenscript
+set -euo pipefail
+
 cat << EOF
 --- 000 0
 --x 001 1

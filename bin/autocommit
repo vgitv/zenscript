@@ -1,5 +1,6 @@
 #!/bin/bash
 #:zenscript
+set -euo pipefail
 
 # Autocommit and push to repository, when commit description is not important.
 # Usage:
