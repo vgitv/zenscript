@@ -1,15 +1,14 @@
-# use bash
+# Use bash
 SHELL := /bin/bash
 
-# target directories
-local := ~/.local/bin ~/.local/share
-
-# bin
+# Compute target file names
 sourcebin := $(wildcard bin/*)
 targetbin := $(subst bin/,~/.local/bin/,$(sourcebin))
 
-install: $(local) $(targetbin)
+# Install
+install: ~/.local/bin $(targetbin)
 
+# Debug
 .PHONY: debug
 debug:
 	@echo -e '=> source bin:'
@@ -17,14 +16,11 @@ debug:
 	@echo -e '=> target bin:'
 	@echo $(targetbin)
 
-# local arborescence
+# Make bin directory
 ~/.local/bin:
 	mkdir $@
 
-~/.local/share:
-	mkdir $@
-
-# binaires (implicit rule)
+# Install all binaries
 ~/.local/bin/%: bin/%
 	grep -qE '^#:zenscript$$' $^
 	cp $^ ~/.local/bin/
