@@ -28,7 +28,7 @@ debug:
 
 # Clean
 clean:
-	grep --files-with-matches -E '^#:zenscript$$' ~/.local/bin/* | xargs -I {} rm -vf "{}"
+	find ~/.local/bin -mindepth 1 -maxdepth 1 -type f -exec grep -lE '^#:zenscript$$' {} \; | xargs -I {} rm -vf "{}"
 
 .PHONY: coffee
 coffee:
