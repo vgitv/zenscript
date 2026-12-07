@@ -19,5 +19,9 @@ jobs:
         run: |
           for script in bin/*; do
             echo "Check script '$script'"
+            if ! grep -qE 'set -euo pipefail' "$script"; then
+              echo "Script '$script' should start with 'set -euo pipefail'"
+              exit 1
+            fi
             shellcheck "$script"
           done
